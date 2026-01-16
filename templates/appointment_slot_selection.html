@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Appointment Slot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <h1>⏰ Select Slot for  {{ doctor_name }} on {{ chosen_date }}</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% if available_slots %}
+            <form method="POST" action="{{ url_for('confirm_appointment') }}">
+                <label for="selected_slot">Available Slots:</label>
+                <select id="selected_slot" name="selected_slot" required>
+                    {% for slot in available_slots %}
+                        <option value="{{ slot }}">{{ slot }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Confirm Appointment</button>
+            </form>
+        {% else %}
+            <p>No slots available for this doctor on this date.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('select_date') }}">Back to Date Selection</a></p>
+    </div>
+</body>
+</html>

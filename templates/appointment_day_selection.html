@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Specialization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <h1>🩺 Select a Specialization</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% if specializations %}
+            <form method="POST" action="{{ url_for('select_doctor') }}">
+                <label for="spec_choice">Choose Specialization:</label>
+                <select id="spec_choice" name="spec_choice" required>
+                    {% for spec in specializations %}
+                        <option value="{{ loop.index }}">{{ spec }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Next</button>
+            </form>
+        {% else %}
+            <p>No specializations available at the moment.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </div>
+</body>
+</html>

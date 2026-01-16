@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Date</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <h1>📅 Select Date for {{ doctor_name }}</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% if valid_dates %}
+            <form method="POST" action="{{ url_for('select_slot') }}">
+                <label for="date_choice">Choose Date:</label>
+                <select id="date_choice" name="date_choice" required>
+                    {% for d in valid_dates %}
+                        <option value="{{ d }}">{{ d }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Next</button>
+            </form>
+        {% else %}
+            <p>No valid dates available this month.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('select_doctor') }}">Back to Doctor Selection</a></p>
+    </div>
+</body>
+</html>

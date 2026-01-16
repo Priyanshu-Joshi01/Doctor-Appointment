@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <h1>👨‍⚕️ Select Doctor ({{ selected_spec }})</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% if doctors %}
+            <!-- Step 2: Choose doctor -->
+            <form method="POST" action="{{ url_for('select_date') }}">
+                <label for="doctor_choice">Choose Doctor:</label>
+                <select id="doctor_choice" name="doctor_choice" required>
+                    {% for doc in doctors %}
+                        <option value="{{ loop.index }}">{{ doc['name'] }} ({{ doc['specialization'] }})</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Next</button>
+            </form>
+        {% else %}
+            <p>No doctors available for this specialization.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('appointment_mode') }}">Back to Specialization</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Register New User</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        {% include 'header.html' %}
+        <div class="container">
+            <h1>📝 Register New User</h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul class="flashes">
+                        {% for category, message in messages %}
+                            <li class="{{ category }}">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+            <form method="POST" action="{{ url_for('register_user') }}">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="{{ email_prefill }}" required>
+
+                <label for="contact_number">Contact Number (+91XXXXXXXXXX):</label>
+                <input type="text" id="contact_number" name="contact_number" pattern="^\+91\d{10}$" placeholder="+911234567890" required>
+
+                <label for="gender">Gender:</label>
+                <input type="text" id="gender" name="gender" required>
+
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" min="0" max="120" required>
+
+                <label for="pincode">Pincode:</label>
+                <input type="number" id="pincode" name="pincode" required>
+
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </body>
+    </html>
